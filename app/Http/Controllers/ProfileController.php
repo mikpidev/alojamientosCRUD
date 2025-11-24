@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,6 +12,21 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
+    public function index()
+    {
+        $query = User::query();
+        
+        // Aplicar filtro si se solicita
+        if (request()->has('filter')) {
+            $filter = request('filter');
+            $query->where('name', 'like', $filter . '%');
+        }
+        
+        $users = $query->get();
+        
+        return view('profile.index', compact('users'));
+    }
+
     /**
      * Display the user's profile form.
      */

@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Alojamiento;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpKernel\Profiler\Profile;
 
 class AlojamientoController extends Controller
 {
@@ -29,7 +31,8 @@ class AlojamientoController extends Controller
             $request->validate([
                 'nombre' => 'required',
                 'descripcion' => 'nullable',
-                'precio' => 'required|numeric'
+                'precio' => 'required|numeric',
+                'cantidad' => 'required|integer|min:0'
             ])
         );
 
@@ -80,9 +83,21 @@ class AlojamientoController extends Controller
     //  Vista account del usuario
     public function account()
     {
-        return view('account', [
-            'alojamientos' => Auth::user()->alojamientos
-        ]);
+
+        $user = User::with('alojamientos')->find(Auth::id());
+        return view('account', ['users' => $user->alojamientos]);
+    }
+    
+    // Vista Rango 100-250
+    public function range()
+    {
+        $user = User::with('alojamientos')->find(Auth::id());
+    
+        $alojamientos = $user->alojamientos()
+            ->whereBetween('precio', [100, 250])
+            ->get();
+    
+        return view('account', ['alojamientos' => $alojamientos]);
     }
 
     //  Vista admin

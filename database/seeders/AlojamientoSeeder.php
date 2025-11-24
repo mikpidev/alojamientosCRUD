@@ -15,9 +15,9 @@ class AlojamientoSeeder extends Seeder
     public function run()
     {
         Alojamiento::insert([
-            ['nombre' => 'Cabaña del Bosque', 'descripcion' => 'Lugar tranquilo', 'precio' => 75],
-            ['nombre' => 'Casa de Playa', 'descripcion' => 'Vista al mar', 'precio' => 120],
-            ['nombre' => 'Hotel Centro', 'descripcion' => 'En el corazón de la ciudad', 'precio' => 90],
+            ['nombre' => 'Cabaña del Bosque', 'descripcion' => 'Lugar tranquilo', 'cantidad' => 5, 'precio' => 75],
+            ['nombre' => 'Casa de Playa', 'descripcion' => 'Vista al mar', 'cantidad' => 3, 'precio' => 120],
+            ['nombre' => 'Hotel Centro', 'descripcion' => 'En el corazón de la ciudad', 'cantidad' => 10, 'precio' => 90],
         ]);
     }
 }

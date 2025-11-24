@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('alojamientos', function (Blueprint $table) {
             $table->id();
             $table->string('nombre');
-            $table->text('descripcion')->nullable();
+            $table->integer('cantidad')->default(0);
             $table->decimal('precio', 8, 2);
+            $table->text('descripcion')->nullable();
             $table->timestamps();
         });
     }

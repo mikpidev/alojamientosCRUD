@@ -25,6 +25,12 @@
         <label>Precio</label>
         <input type="number" name="precio" class="form-control" required>
     </div>
+    
+
+    <div class="mb-3">
+        <label>Cantidad</label>
+        <input type="number" name="cantidad" class="form-control" required>
+    </div>
 
     <button class="btn btn-primary">Guardar</button>
     <a href="{{ route('alojamientos.index') }}" class="btn btn-secondary">Volver</a>

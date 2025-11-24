@@ -14,7 +14,7 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
 
-        <a class="navbar-brand" href="{{ url('/') }}">Alojamientos</a>
+        <a class="navbar-brand" href="{{ url('admin') }}">Alojamientos</a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
@@ -25,22 +25,35 @@
             <!-- LEFT -->
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url('/') }}">Inicio</a>
-                </li>
-
-                @auth
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('account') }}">Mi cuenta</a>
-                </li>
-                @endauth
-
                 @auth
                     @if(auth()->user()->is_admin)
                     <li class="nav-item">
                         <a class="nav-link text-warning" href="{{ route('admin') }}">Admin</a>
                     </li>
+                    @else
+                    <a class="nav-link" href="{{ url('account') }}">Inicio</a>
                     @endif
                 @endauth
+                </li>
+
+                @auth
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('account') }}">Cuenta</a>
+                </li>
+                @endauth
+
+                <li class="nav-item">
+                @auth
+                    @if(auth()->user()->is_admin)
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('profiles.index') }}">Usuarios</a>
+                    </li>
+                    @endif
+                @endauth
+                </li>
+
+
+
             </ul>
 
             <!-- RIGHT -->

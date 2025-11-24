@@ -22,7 +22,9 @@
             <th>Nombre</th>
             <th>Descripción</th>
             <th>Precio</th>
+            <th>Cantidad</th>
             <th>Acciones</th>
+
         </tr>
     </thead>
     <tbody>
@@ -31,6 +33,8 @@
             <td>{{ $a->nombre }}</td>
             <td>{{ $a->descripcion }}</td>
             <td>${{ $a->precio }}</td>
+            <td>{{ $a->cantidad }}</td>
+
             <td>
                 <a class="btn btn-warning btn-sm" href="{{ route('alojamientos.edit', $a->id) }}">Editar</a>
 
